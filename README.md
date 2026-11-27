@@ -1,6 +1,6 @@
 # 🎀 Meu Planner
 
-Teste de projeto pessoal completo desenvolvido em **HTML, CSS e JavaScript puro**, inspirado na estética da Hello Kitty onde todos dados são salvos automaticamente no navegador, sem necessidade de banco de dados ou login.
+Teste de projeto pessoal frontend desenvolvido em **HTML, CSS e JavaScript puro**, inspirado na estética da Hello Kitty onde todos dados são salvos automaticamente no navegador, sem necessidade de banco de dados ou login.
 
 ## Funcionalidades
  - Planner Mensal
