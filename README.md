@@ -28,4 +28,4 @@ Teste de projeto pessoal completo desenvolvido em **HTML, CSS e JavaScript puro*
 ## Como Executar
 
 1. Baixe ou clone este repositório:
-   git clone (https://rehgentil.github.io/meu-planner/)
+   git clone (https://rehgentil.github.io/meu-planner/) ou https://meu-planner-six.vercel.app/
