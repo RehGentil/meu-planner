@@ -20,7 +20,7 @@ Teste de projeto pessoal completo desenvolvido em **HTML, CSS e JavaScript puro*
 ##  Tecnologias Utilizadas
 
 - **HTML5**
-- **CSS3** 
+- **CSS3**
 - **JavaScript (ES6+)** 
 - **Chart.js**
 ---
