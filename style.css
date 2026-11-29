@@ -1,857 +1,104 @@
+/* Cores guardadas em variáveis: se quiser mudar o tema, troque só aqui */
 :root {
-  --white: #FFFFFF;
-  --pink-bg: #FFE6EF;
-  --pink-soft: #FFD1E3;
-  --pink-bubble: #FF8FB8;
-  --bow-red: #E63950;
-  --bow-coral: #FF4D6D;
-  --apple-yellow: #FFF3B0;
-  --text-dark: #3D3136;
-  --text-muted: #6E5A62;
-  --border-soft: #F7C6D9;
-  --shadow-soft: 0 8px 22px rgba(230, 57, 80, 0.08);
-  --radius-lg: 22px;
-  --radius-md: 14px;
-  --radius-sm: 10px;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+  --rosa-claro: #ffe6ef;
+  --rosa: #ff8fb8;
+  --vermelho: #e63950;
 }
 
 body {
-  font-family: 'Nunito', 'Quicksand', sans-serif;
-  background-color: var(--pink-bg);
-  background-image: radial-gradient(var(--pink-soft) 1.5px, transparent 1.5px);
-  background-size: 22px 22px;
-  color: var(--text-dark);
-  min-height: 100vh;
-  line-height: 1.5;
+  font-family: Arial, sans-serif;
+  color: #3d3136;
+  margin: 0;
+
+  /* Imagem de fundo (o caminho é a partir da pasta do style.css) */
+  background-color: var(--rosa-claro);        /* cor reserva, caso a imagem não carregue */
+  background-image: url("imagens/fundo_planner.jpg");
+  background-size: cover;                     /* a imagem cobre a tela inteira */
+  background-position: center;                /* centraliza a imagem */
+  background-attachment: fixed;               /* o fundo fica parado quando você rola a página */
 }
 
-/* Cabeçalho e Navegação */
-.app-header {
-  background: var(--white);
-  border-bottom: 3px solid var(--pink-soft);
-  box-shadow: var(--shadow-soft);
-  position: sticky;
-  top: 0;
-  z-index: 100;
+header {
+  background: white;
+  border-bottom: 3px solid var(--rosa);
+  padding: 12px 20px;
 }
 
-.header-content {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 14px 20px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-}
+h1 { color: var(--vermelho); margin: 0; }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
+/* Ícone + título lado a lado */
+.marca { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
 
-.bow-icon {
-  font-size: 2rem;
-  background: var(--pink-bg);
-  border: 2px solid var(--pink-bubble);
+/* Ícone redondo de 50px */
+.icone {
   width: 50px;
   height: 50px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
+  border-radius: 50%;     /* 50% deixa a imagem em formato de círculo */
+  object-fit: cover;      /* corta a imagem sem deformar */
+  border: 2px solid var(--rosa);
 }
+h2 { margin: 0 0 10px; font-size: 1.1rem; }
 
-.brand h1 {
-  font-family: 'Quicksand', sans-serif;
-  font-size: 1.55rem;
-  font-weight: 700;
-  color: var(--bow-red);
-}
+main { max-width: 800px; margin: 20px auto; padding: 0 16px; }
 
-.subtitle {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
-
-.main-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.nav-btn {
-  font-family: 'Nunito', sans-serif;
-  font-weight: 700;
-  font-size: 0.92rem;
-  padding: 10px 16px;
-  border: 2px solid var(--pink-soft);
-  border-radius: 999px;
-  background: var(--white);
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.nav-btn:hover {
-  background: var(--pink-bg);
-  color: var(--bow-red);
-}
-
-.nav-btn.active {
-  background: var(--bow-red);
-  border-color: var(--bow-red);
-  color: var(--white);
-  box-shadow: 0 4px 12px rgba(230, 57, 80, 0.25);
-}
-
-/* Container Principal */
-.app-container {
-  max-width: 1240px;
-  margin: 24px auto;
-  padding: 0 20px 40px;
-}
-
-.tab-content {
-  display: none;
-  animation: fadeIn 0.25s ease;
-}
-
-.tab-content.active {
-  display: block;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Cards e Botões */
+/* Cartão branco que agrupa cada bloco */
 .card {
-  background: var(--white);
-  border: 2px solid var(--border-soft);
-  border-radius: var(--radius-lg);
-  padding: 20px;
-  box-shadow: var(--shadow-soft);
-  margin-bottom: 20px;
-}
-
-.card-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
+  background: white;
+  border: 2px solid var(--rosa);
+  border-radius: 16px;
+  padding: 16px;
   margin-bottom: 16px;
 }
 
-h2, h3, h4 {
-  font-family: 'Quicksand', sans-serif;
-  color: var(--text-dark);
-}
+/* Todas as abas ficam escondidas; só a que tem a classe "ativa" aparece */
+.aba { display: none; }
+.aba.ativa { display: block; }
 
-.btn {
-  font-family: 'Nunito', sans-serif;
-  font-weight: 700;
-  font-size: 0.9rem;
-  padding: 9px 15px;
+button {
+  background: var(--rosa);
+  color: white;
   border: none;
-  border-radius: var(--radius-sm);
+  border-radius: 8px;
+  padding: 8px 12px;
   cursor: pointer;
-  transition: transform 0.15s ease, background 0.2s ease;
 }
+button:hover { background: var(--vermelho); }
 
-.btn:active {
-  transform: scale(0.97);
+input, textarea {
+  border: 1.5px solid var(--rosa);
+  border-radius: 8px;
+  padding: 8px;
+  margin: 2px 0;
+  font-family: inherit;
 }
+textarea { width: 100%; box-sizing: border-box; }
 
-.btn-primary {
-  background: var(--bow-coral);
-  color: var(--white);
-}
-
-.btn-primary:hover {
-  background: var(--bow-red);
-}
-
-.btn-soft {
-  background: var(--pink-bg);
-  color: var(--text-dark);
-  border: 1.5px solid var(--pink-soft);
-}
-
-.btn-soft:hover {
-  background: var(--pink-soft);
-}
-
-.btn-accent {
-  background: var(--apple-yellow);
-  color: var(--text-dark);
-  border: 1.5px solid #f0dc7a;
-}
-
-.badge-pill {
-  display: inline-block;
-  background: var(--pink-soft);
-  color: var(--bow-red);
-  font-weight: 700;
-  font-size: 0.78rem;
-  padding: 3px 10px;
-  border-radius: 999px;
-}
-
-/* Inputs Gerais */
-input[type="text"],
-input[type="number"],
-input[type="date"],
-input[type="time"],
-input[type="month"],
-select,
-textarea {
-  font-family: 'Nunito', sans-serif;
-  font-size: 0.92rem;
-  color: var(--text-dark);
-  background: #FFF9FB;
-  border: 1.5px solid var(--border-soft);
-  border-radius: var(--radius-sm);
-  padding: 9px 12px;
-  outline: none;
-  transition: border-color 0.2s;
-}
-
-input:focus, select:focus, textarea:focus {
-  border-color: var(--pink-bubble);
-  background: var(--white);
-}
-
-/* ==========================================
-   ABA 1: PLANNER MENSAL
-========================================== */
-.monthly-grid {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 20px;
-}
-
-.calendar-controls {
+ul { list-style: none; padding: 0; }
+li {
   display: flex;
-  gap: 6px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rosa-claro);
 }
+li.feito span { text-decoration: line-through; color: gray; }
 
-.calendar-weekdays {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
+.linha { display: flex; justify-content: space-between; align-items: center; }
+
+/* Calendário: grid com 7 colunas, uma para cada dia da semana */
+.calendario { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.dia {
   text-align: center;
-  font-weight: 800;
-  color: var(--bow-red);
-  font-size: 0.85rem;
-  margin-bottom: 8px;
-}
-
-.calendar-days {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 6px;
-}
-
-.cal-day {
-  aspect-ratio: 1 / 0.9;
-  border-radius: var(--radius-md);
-  border: 1.5px solid var(--pink-bg);
-  background: #FFFBFD;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  padding: 8px 0;
+  border-radius: 8px;
   cursor: pointer;
-  position: relative;
-  font-weight: 700;
-  transition: all 0.15s ease;
+  background: #fff9fb;
 }
+.dia:hover { background: var(--rosa-claro); }
+.dia.hoje { background: #fff3b0; }
+.dia.titulo { font-weight: bold; color: var(--vermelho); cursor: default; background: none; }
 
-.cal-day:hover {
-  background: var(--pink-bg);
-  border-color: var(--pink-bubble);
-}
-
-.cal-day.empty {
-  background: transparent;
-  border: none;
-  cursor: default;
-}
-
-.cal-day.today {
-  background: var(--apple-yellow);
-  border-color: #ebd365;
-}
-
-.cal-day.selected {
-  background: var(--pink-soft);
-  border: 2px solid var(--bow-red);
-  color: var(--bow-red);
-}
-
-.day-markers {
-  display: flex;
-  gap: 4px;
-  margin-top: 4px;
-}
-
-.dot {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-}
-
-.dot-event { background: var(--bow-red); }
-.dot-daily { background: var(--pink-bubble); }
-
-.calendar-legend {
-  display: flex;
-  gap: 16px;
-  margin-top: 14px;
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
-
-.selected-day-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.event-form {
-  display: grid;
-  grid-template-columns: 2fr 1.4fr 1fr 1fr auto;
-  gap: 10px;
-  margin-bottom: 18px;
-}
-
-.filter-group {
-  display: flex;
-  gap: 6px;
-}
-
-.filter-btn {
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1.5px solid var(--pink-soft);
-  background: var(--white);
-  color: var(--text-muted);
-  font-weight: 700;
-  font-size: 0.82rem;
-  cursor: pointer;
-}
-
-.filter-btn.active {
-  background: var(--pink-bubble);
-  border-color: var(--pink-bubble);
-  color: var(--white);
-}
-
-.events-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.event-item {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: var(--radius-md);
-  background: #FFF8FB;
-  border: 1.5px solid var(--pink-soft);
-}
-
-.event-item.completed {
-  opacity: 0.65;
-  text-decoration: line-through;
-}
-
-.event-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.type-badge {
-  background: var(--apple-yellow);
-  color: var(--text-dark);
-  font-weight: 800;
-  font-size: 0.75rem;
-  padding: 2px 9px;
-  border-radius: 999px;
-}
-
-/* ==========================================
-   ABA 2: PLANEJADOR DIÁRIO
-========================================== */
-.daily-topbar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 20px;
-}
-
-.daily-date-nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-.daily-date-picker-wrap {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.weekday-tag {
-  font-weight: 700;
-  color: var(--bow-red);
-  text-transform: capitalize;
-}
-
-.autosave-indicator {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  background: var(--pink-bg);
-  padding: 5px 12px;
-  border-radius: 999px;
-}
-
-.daily-blocks-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.daily-col {
-  display: flex;
-  flex-direction: column;
-}
-
-.block-card h3 {
-  margin-bottom: 12px;
-  font-size: 1.08rem;
-  color: var(--bow-red);
-}
-
-.highlight-yellow {
-  background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
-  border-color: #f3df86;
-}
-
-.highlight-pink {
-  background: linear-gradient(180deg, #FFEFF5 0%, #FFFFFF 100%);
-}
-
-.priorities-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.priority-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.priority-num {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--bow-coral);
-  color: var(--white);
-  font-weight: 800;
-  font-size: 0.85rem;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.priority-item input {
-  width: 100%;
-}
-
-.inline-form {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.inline-form input[type="text"] {
-  flex: 1;
-  min-width: 0;
-}
-
-.checklist, .schedule-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.checklist li, .schedule-list li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 10px;
-  background: #FFF9FB;
-  border: 1px solid var(--pink-soft);
-  border-radius: var(--radius-sm);
-  font-size: 0.92rem;
-}
-
-.check-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  flex: 1;
-}
-
-.check-label input[type="checkbox"] {
-  accent-color: var(--bow-red);
-  width: 17px;
-  height: 17px;
-}
-
-.done-text {
-  text-decoration: line-through;
-  color: var(--text-muted);
-}
-
-.delete-mini-btn {
-  background: transparent;
-  border: none;
-  color: var(--text-muted);
-  font-weight: 800;
-  cursor: pointer;
-  padding: 2px 6px;
-  border-radius: 6px;
-}
-
-.delete-mini-btn:hover {
-  background: var(--pink-soft);
-  color: var(--bow-red);
-}
-
-/* Água */
-.block-header-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.block-header-row h3 {
-  margin-bottom: 0;
-}
+.humor { background: white; color: #3d3136; border: 1.5px solid var(--rosa); margin: 2px; }
+.humor.marcado { background: var(--rosa); color: white; }
 
-.water-cups {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  min-height: 36px;
-  padding: 10px;
-  background: #FFF9FB;
-  border-radius: var(--radius-md);
-  border: 1px dashed var(--pink-bubble);
-  margin-bottom: 12px;
-}
-
-.cup-icon {
-  font-size: 1.35rem;
-}
-
-.water-controls {
-  display: flex;
-  gap: 8px;
-}
-
-.water-controls .btn {
-  flex: 1;
-}
-
-/* Calorias, Emoções e Pequeno Diário */
-.kcal-box, .mood-box, .journal-box {
-  margin-bottom: 16px;
-}
-
-.kcal-box label, .mood-box label, .journal-box label {
-  display: block;
-  font-weight: 700;
-  font-size: 0.9rem;
-  margin-bottom: 6px;
-}
-
-.kcal-input-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
-}
-
-.kcal-input-row input {
-  width: 130px;
-}
-
-.kcal-goal-tag {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--text-muted);
-}
-
-.progress-track {
-  width: 100%;
-  height: 12px;
-  background: var(--pink-bg);
-  border-radius: 999px;
-  overflow: hidden;
-  margin-bottom: 4px;
-}
-
-.progress-fill {
-  height: 100%;
-  background: var(--pink-bubble);
-  transition: width 0.3s ease, background 0.3s ease;
-}
-
-.progress-fill.over-goal {
-  background: var(--bow-red);
-}
-
-.helper-text {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-}
-
-.mood-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.mood-chip {
-  padding: 6px 11px;
-  border-radius: 999px;
-  border: 1.5px solid var(--pink-soft);
-  background: var(--white);
-  font-family: 'Nunito', sans-serif;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--text-dark);
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.mood-chip.selected {
-  background: var(--pink-bubble);
-  border-color: var(--bow-coral);
-  color: var(--white);
-}
-
-.journal-label-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.char-counter {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  font-weight: 700;
-}
-
-textarea {
-  width: 100%;
-  resize: vertical;
-}
-
-/* ==========================================
-   ABA 3: SAÚDE & PESO
-========================================== */
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-}
-
-.stat-card label {
-  display: block;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  margin-bottom: 6px;
-}
-
-.stat-card input {
-  width: 100%;
-  font-size: 1.15rem;
-  font-weight: 800;
-}
-
-.stat-value {
-  font-size: 1.45rem;
-  font-weight: 800;
-  color: var(--bow-red);
-}
-
-.charts-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-.chart-wrapper {
-  position: relative;
-  height: 250px;
-  margin-top: 12px;
-}
-
-.health-bottom-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.3fr;
-  gap: 20px;
-}
-
-.weight-form {
-  flex-wrap: wrap;
-}
-
-.table-responsive {
-  overflow-x: auto;
-  margin-top: 10px;
-}
-
-.cute-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.88rem;
-}
-
-.cute-table th, .cute-table td {
-  padding: 10px;
-  text-align: left;
-  border-bottom: 1px solid var(--pink-soft);
-}
-
-.cute-table th {
-  background: var(--pink-bg);
-  color: var(--bow-red);
-  font-weight: 800;
-}
-
-/* ==========================================
-   ABA 4: RELATÓRIOS MENSAIS
-========================================== */
-.report-header-card {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-}
-
-.report-picker {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 700;
-}
-
-.reports-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-.report-metrics {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 14px;
-}
-
-.metric-box {
-  background: #FFF8FB;
-  border: 1.5px solid var(--pink-soft);
-  border-radius: var(--radius-md);
-  padding: 12px;
-}
-
-.metric-box span {
-  display: block;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  font-weight: 700;
-}
-
-.metric-box strong {
-  font-size: 1.2rem;
-  color: var(--bow-red);
-}
-
-.soft-divider {
-  border: none;
-  border-top: 2px dashed var(--pink-soft);
-  margin: 18px 0;
-}
-
-.empty-state {
-  text-align: center;
-  padding: 18px;
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  background: #FFF9FB;
-  border-radius: var(--radius-md);
-  border: 1px dashed var(--pink-soft);
-}
-
-/* ==========================================
-   RESPONSIVIDADE
-========================================== */
-@media (max-width: 980px) {
-  .monthly-grid,
-  .daily-blocks-grid,
-  .charts-grid,
-  .health-bottom-grid,
-  .reports-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .event-form {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (max-width: 560px) {
-  .stats-grid,
-  .event-form,
-  .report-metrics {
-    grid-template-columns: 1fr;
-  }
-}
+canvas { max-width: 100%; margin: 10px 0; }
