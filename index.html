@@ -1,381 +1,112 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Meu Planner</title>
-  <!-- Tipografia arredondada (Nunito e Quicksand) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
-  <!-- Chart.js para os gráficos de Saúde & Peso -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js: biblioteca pronta para desenhar o gráfico de peso -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="app-header">
-    <div class="header-content">
-      <div class="brand">
-        <span class="bow-icon" aria-hidden="true">🎀</span>
-        <div>
-          <h1>Meu Planner</h1>
-          <p class="subtitle">Organização leve, fofa e produtiva</p>
-        </div>
-      </div>
 
-      <nav class="main-nav" aria-label="Navegação Principal">
-        <button class="nav-btn active" data-tab="mensal"> Planner Mensal</button>
-        <button class="nav-btn" data-tab="diario"> Planejador Diário</button>
-        <button class="nav-btn" data-tab="saude"> Saúde &amp; Peso</button>
-        <button class="nav-btn" data-tab="relatorios"> Relatórios Mensais</button>
-      </nav>
-    </div>
+  <header>
+    <div class="marca">
+  <img src="imagens/planner_icon.jpg" alt="Ícone do planner" class="icone">
+  <h1>Meu Planner</h1>
+</div>
+    <!-- Cada botão chama a função mostrarAba() do app.js -->
+    <nav>
+      <button onclick="mostrarAba('mensal')">Mensal</button>
+      <button onclick="mostrarAba('diario')">Diário</button>
+      <button onclick="mostrarAba('saude')">Saúde e peso</button>
+      <button onclick="mostrarAba('relatorio')">Relatório</button>
+    </nav>
   </header>
 
-  <main class="app-container">
-    <!-- ==========================================
-         ABA 1: PLANNER MENSAL
-    =========================================== -->
-    <section id="tab-mensal" class="tab-content active">
-      <div class="monthly-grid">
-        <!-- Calendário Interativo -->
-        <div class="card calendar-card">
-          <div class="card-header calendar-header">
-            <h2 id="calendar-month-title">Mês Ano</h2>
-            <div class="calendar-controls">
-              <button id="prev-month-btn" class="btn btn-soft" title="Mês Anterior">◀</button>
-              <button id="today-month-btn" class="btn btn-accent">Hoje</button>
-              <button id="next-month-btn" class="btn btn-soft" title="Próximo Mês">▶</button>
-            </div>
-          </div>
+  <main>
 
-          <div class="calendar-weekdays">
-            <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
-          </div>
-          <div id="calendar-days" class="calendar-days"></div>
-
-          <div class="calendar-legend">
-            <span><i class="dot dot-event"></i> Compromisso / Faculdade</span>
-            <span><i class="dot dot-daily"></i> Registro Diário</span>
-          </div>
+    <!-- ABA 1: calendário e compromissos -->
+    <section id="mensal" class="aba">
+      <div class="card">
+        <div class="linha">
+          <button onclick="mudarMes(-1)">◀</button>
+          <h2 id="titulo-mes"></h2>
+          <button onclick="mudarMes(1)">▶</button>
         </div>
-
-        <!-- Painel do Dia Selecionado -->
-        <div class="card selected-day-card">
-          <div class="card-header">
-            <div>
-              <span class="badge-pill">Dia Selecionado</span>
-              <h3 id="selected-date-label">Data</h3>
-            </div>
-            <button id="open-daily-from-month-btn" class="btn btn-primary">
-              Abrir no Planejador Diário ➔
-            </button>
-          </div>
-          <div id="selected-day-events" class="selected-day-list"></div>
-        </div>
+        <div class="calendario" id="calendario"></div>
       </div>
 
-      <!-- Cadastro e Lista de Eventos Universitários / Compromissos -->
-      <div class="card events-manager-card">
-        <div class="card-header">
-          <h3> Compromissos &amp; Rotina Universitária</h3>
-          <div class="filter-group" role="group" aria-label="Filtrar eventos">
-            <button class="filter-btn active" data-filter="all">Todos</button>
-            <button class="filter-btn" data-filter="pending">Pendentes</button>
-            <button class="filter-btn" data-filter="completed">Concluídos</button>
-          </div>
-        </div>
-
-        <form id="event-form" class="event-form">
-          <input type="text" id="event-title" placeholder="Título (ex: Prova de Estatística)" required />
-          <input type="text" id="event-category" placeholder="Disciplina / Categoria" required />
-          <select id="event-type" required>
-            <option value="Prova">Prova</option>
-            <option value="Trabalho">Trabalho</option>
-            <option value="Estudo">Estudo</option>
-            <option value="Revisão">Revisão</option>
-            <option value="Evento">Evento</option>
-          </select>
-          <input type="date" id="event-date" required />
-          <button type="submit" class="btn btn-primary">+ Adicionar</button>
+      <div class="card">
+        <h2>Compromissos</h2>
+        <form onsubmit="adicionarEvento(event)">
+          <input type="text" id="evento-titulo" placeholder="Ex: Prova de Lógica" required>
+          <input type="date" id="evento-data" required>
+          <button type="submit">Adicionar</button>
         </form>
-
-        <div id="events-list" class="events-list"></div>
+        <ul id="lista-eventos"></ul>
       </div>
     </section>
 
-    <!-- ==========================================
-         ABA 2: PLANEJADOR DIÁRIO
-    =========================================== -->
-    <section id="tab-diario" class="tab-content">
-      <div class="card daily-topbar">
-        <div class="daily-date-nav">
-          <button id="prev-day-btn" class="btn btn-soft">◀ Dia Anterior</button>
-          <div class="daily-date-picker-wrap">
-            <input type="date" id="daily-date-input" />
-            <span id="daily-weekday-label" class="weekday-tag">Dia da Semana</span>
-          </div>
-          <button id="next-day-btn" class="btn btn-soft">Próximo Dia ▶</button>
-        </div>
-        <span class="autosave-indicator"> Salvo automaticamente</span>
+    <!-- ABA 2: planejador do dia -->
+    <section id="diario" class="aba">
+      <div class="card">
+        <label>Dia: <input type="date" id="dia-escolhido" onchange="trocarDia()"></label>
       </div>
 
-      <div class="daily-blocks-grid">
-        <!-- Coluna 1: Prioridades + Tarefas + Agenda -->
-        <div class="daily-col">
-          <!-- Top 3 Prioridades -->
-          <div class="card block-card highlight-yellow">
-            <h3>⭐ Prioridades do Dia (Top 3)</h3>
-            <div class="priorities-list">
-              <div class="priority-item">
-                <span class="priority-num">1</span>
-                <input type="text" class="priority-input" data-index="0" placeholder="Prioridade principal..." />
-              </div>
-              <div class="priority-item">
-                <span class="priority-num">2</span>
-                <input type="text" class="priority-input" data-index="1" placeholder="Segunda prioridade..." />
-              </div>
-              <div class="priority-item">
-                <span class="priority-num">3</span>
-                <input type="text" class="priority-input" data-index="2" placeholder="Terceira prioridade..." />
-              </div>
-            </div>
-          </div>
+      <div class="card">
+        <h2>Tarefas</h2>
+        <form onsubmit="adicionarTarefa(event)">
+          <input type="text" id="tarefa-texto" placeholder="Nova tarefa" required>
+          <button type="submit">+</button>
+        </form>
+        <ul id="lista-tarefas"></ul>
+      </div>
 
-          <!-- Lista de Tarefas -->
-          <div class="card block-card">
-            <h3>✅ Lista de Tarefas</h3>
-            <form id="daily-task-form" class="inline-form">
-              <input type="text" id="daily-task-input" placeholder="Nova tarefa do dia..." required />
-              <button type="submit" class="btn btn-primary">+</button>
-            </form>
-            <ul id="daily-tasks-list" class="checklist"></ul>
-          </div>
+      <div class="card">
+        <h2>Água</h2>
+        <p id="texto-agua"></p>
+        <button onclick="mudarCopos(-1)">- 1 copo</button>
+        <button onclick="mudarCopos(1)">+ 1 copo</button>
+      </div>
 
-          <!-- Agenda do Dia -->
-          <div class="card block-card">
-            <h3>⏰ Agenda do Dia</h3>
-            <form id="daily-schedule-form" class="inline-form schedule-form">
-              <input type="time" id="schedule-time" required />
-              <input type="text" id="schedule-desc" placeholder="Compromisso ou bloco de estudo..." required />
-              <button type="submit" class="btn btn-primary">+</button>
-            </form>
-            <ul id="daily-schedule-list" class="schedule-list"></ul>
-          </div>
-        </div>
-
-        <!-- Coluna 2: Água + Exercício + Compras -->
-        <div class="daily-col">
-          <!-- Água -->
-          <div class="card block-card">
-            <div class="block-header-row">
-              <h3> Controle de Água</h3>
-              <span id="water-summary" class="badge-pill">0 copos (0 ml)</span>
-            </div>
-            <div id="water-cups-visual" class="water-cups"></div>
-            <div class="water-controls">
-              <button id="remove-water-btn" class="btn btn-soft">- 1 Copo (250ml)</button>
-              <button id="add-water-btn" class="btn btn-primary">+ 1 Copo (250ml)</button>
-            </div>
-          </div>
-
-          <!-- Exercício & Atividades -->
-          <div class="card block-card">
-            <h3>Exercício &amp; Atividades</h3>
-            <form id="daily-exercise-form" class="inline-form">
-              <input type="text" id="exercise-input" placeholder="Ex: Caminhada 30 min" required />
-              <button type="submit" class="btn btn-primary">+</button>
-            </form>
-            <ul id="daily-exercise-list" class="checklist"></ul>
-          </div>
-
-          <!-- Lista de Compras -->
-          <div class="card block-card">
-            <h3> Lista de Compras</h3>
-            <form id="daily-shopping-form" class="inline-form">
-              <input type="text" id="shopping-input" placeholder="Item de mercado / farmácia..." required />
-              <button type="submit" class="btn btn-primary">+</button>
-            </form>
-            <ul id="daily-shopping-list" class="checklist"></ul>
-          </div>
-        </div>
-
-        <!-- Coluna 3: Calorias, Emoções e Pequeno Diário -->
-        <div class="daily-col">
-          <div class="card block-card wellness-journal-card">
-            <h3> Calorias, Emoções &amp; Pequeno Diário</h3>
-
-            <!-- Calorias -->
-            <div class="kcal-box">
-              <label for="daily-kcal-input">Calorias consumidas hoje (kcal)</label>
-              <div class="kcal-input-row">
-                <input type="number" id="daily-kcal-input" min="0" step="10" placeholder="Ex: 1650" />
-                <span id="daily-kcal-goal-label" class="kcal-goal-tag">Meta: 1800 kcal</span>
-              </div>
-              <div class="progress-track">
-                <div id="kcal-progress-bar" class="progress-fill" style="width: 0%;"></div>
-              </div>
-              <small id="kcal-status-text" class="helper-text">Informe suas calorias para acompanhar a meta.</small>
-            </div>
-
-            <!-- Emoções / Humor -->
-            <div class="mood-box">
-              <label>Como você se sentiu hoje? (múltipla escolha)</label>
-              <div id="mood-chips-container" class="mood-chips"></div>
-            </div>
-
-            <!-- Pequeno Diário -->
-            <div class="journal-box">
-              <div class="journal-label-row">
-                <label for="daily-journal-input"> Pequeno Diário</label>
-                <span id="journal-char-count" class="char-counter">0 / 280</span>
-              </div>
-              <textarea
-                id="daily-journal-input"
-                maxlength="280"
-                rows="4"
-                placeholder="Escreva um parágrafo curto sobre o seu dia, conquistas ou sentimentos..."
-              ></textarea>
-            </div>
-          </div>
-        </div>
+      <div class="card">
+        <h2>Calorias, humor e diário</h2>
+        <input type="number" id="kcal" placeholder="Calorias de hoje" oninput="salvarKcal()">
+        <p id="texto-kcal"></p>
+        <div id="humores"></div>
+        <textarea id="texto-diario" rows="4" maxlength="280" placeholder="Como foi seu dia?" oninput="salvarDiario()"></textarea>
       </div>
     </section>
 
-    <!-- ==========================================
-         ABA 3: SAÚDE & PESO
-    =========================================== -->
-    <section id="tab-saude" class="tab-content">
-      <!-- Cards de Resumo e Metas Editáveis -->
-      <div class="stats-grid">
-        <div class="card stat-card">
-          <label for="goal-initial-weight">Peso Inicial (kg)</label>
-          <input type="number" id="goal-initial-weight" step="0.1" min="20" max="300" />
-        </div>
-        <div class="card stat-card highlight-pink">
-          <label>Peso Atual (kg)</label>
-          <div id="current-weight-display" class="stat-value">-- kg</div>
-          <small class="helper-text">Atualizado pela pesagem</small>
-        </div>
-        <div class="card stat-card">
-          <label for="goal-target-weight">Meta de Peso (kg)</label>
-          <input type="number" id="goal-target-weight" step="0.1" min="20" max="300" />
-        </div>
-        <div class="card stat-card highlight-yellow">
-          <label for="goal-daily-kcal">Meta de Calorias Diárias (kcal)</label>
-          <input type="number" id="goal-daily-kcal" step="50" min="800" max="6000" />
-        </div>
+    <!-- ABA 3: peso e meta de calorias -->
+    <section id="saude" class="aba">
+      <div class="card">
+        <label>Meta de calorias por dia:
+          <input type="number" id="meta-kcal" onchange="salvarMeta()">
+        </label>
       </div>
 
-      <!-- Gráficos Chart.js -->
-      <div class="charts-grid">
-        <div class="card chart-card">
-          <h3> Consumo Diário de Kcal (Últimos Registros)</h3>
-          <div class="chart-wrapper">
-            <canvas id="kcalChart"></canvas>
-          </div>
-        </div>
-        <div class="card chart-card">
-          <h3> Controle Semanal do Peso (kg)</h3>
-          <div class="chart-wrapper">
-            <canvas id="weightChart"></canvas>
-          </div>
-        </div>
-      </div>
-
-      <!-- Pesagem Semanal + Histórico Diário -->
-      <div class="health-bottom-grid">
-        <!-- Formulário e Tabela de Pesagem -->
-        <div class="card">
-          <h3> Pesagem Semanal</h3>
-          <form id="weight-form" class="inline-form weight-form">
-            <input type="date" id="weight-date" required />
-            <input type="text" id="weight-label" placeholder="Rótulo (ex: Semana 1)" required />
-            <input type="number" id="weight-value" step="0.1" placeholder="Peso (kg)" required />
-            <button type="submit" class="btn btn-primary">Registrar</button>
-          </form>
-          <div class="table-responsive">
-            <table class="cute-table">
-              <thead>
-                <tr>
-                  <th>Data</th>
-                  <th>Semana</th>
-                  <th>Peso</th>
-                  <th>Ação</th>
-                </tr>
-              </thead>
-              <tbody id="weight-table-body"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Histórico Diário (Kcal, Emoções e Pequeno Diário) -->
-        <div class="card">
-          <h3> Histórico Diário (Calorias, Emoções &amp; Diário)</h3>
-          <div class="table-responsive">
-            <table class="cute-table">
-              <thead>
-                <tr>
-                  <th>Data</th>
-                  <th>Kcal</th>
-                  <th>Emoções</th>
-                  <th>Pequeno Diário</th>
-                </tr>
-              </thead>
-              <tbody id="daily-history-table-body"></tbody>
-            </table>
-          </div>
-        </div>
+      <div class="card">
+        <h2>Pesagem</h2>
+        <form onsubmit="adicionarPeso(event)">
+          <input type="date" id="peso-data" required>
+          <input type="number" id="peso-kg" step="0.1" placeholder="Peso (kg)" required>
+          <button type="submit">Registrar</button>
+        </form>
+        <canvas id="grafico-peso"></canvas>
+        <ul id="lista-pesos"></ul>
       </div>
     </section>
 
-    <!-- ==========================================
-         ABA 4: RELATÓRIOS MENSAIS
-    =========================================== -->
-    <section id="tab-relatorios" class="tab-content">
-      <div class="card report-header-card">
-        <div>
-          <h2> Relatórios Consolidados do Mês</h2>
-          <p class="helper-text">Selecione um mês para gerar o resumo automático dos seus dados salvos.</p>
-        </div>
-        <div class="report-picker">
-          <label for="report-month-input">Mês de Referência:</label>
-          <input type="month" id="report-month-input" />
-        </div>
-      </div>
-
-      <div class="reports-grid">
-        <!-- Relatório de Saúde do Mês -->
-        <div class="card report-card">
-          <h3> Relatório de Saúde do Mês</h3>
-          <div id="health-report-content" class="report-metrics"></div>
-        </div>
-
-        <!-- Relatório de Metas Alcançadas -->
-        <div class="card report-card">
-          <h3> Relatório de Metas Alcançadas</h3>
-          <div id="goals-report-content" class="report-metrics"></div>
-
-          <hr class="soft-divider" />
-
-          <h4> Checklist de Metas Mensais</h4>
-          <form id="monthly-goal-form" class="inline-form">
-            <input type="text" id="monthly-goal-input" placeholder="Adicionar meta para este mês..." required />
-            <button type="submit" class="btn btn-primary">+</button>
-          </form>
-          <ul id="monthly-goals-list" class="checklist"></ul>
-
-          <div class="journal-box" style="margin-top: 14px;">
-            <label for="monthly-reflection-input">💌 Resumo / Reflexão do Mês</label>
-            <textarea
-              id="monthly-reflection-input"
-              rows="3"
-              placeholder="Anote suas principais vitórias e aprendizados deste mês..."
-            ></textarea>
-          </div>
-        </div>
+    <!-- ABA 4: resumo do mês -->
+    <section id="relatorio" class="aba">
+      <div class="card">
+        <label>Mês: <input type="month" id="mes-relatorio" onchange="desenharRelatorio()"></label>
+        <div id="resumo"></div>
       </div>
     </section>
+
   </main>
 
   <script src="app.js"></script>
