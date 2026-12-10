@@ -9,12 +9,12 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-
   <header>
+    <!-- Ícone do planner: a imagem fica na pasta "imagens". -->
     <div class="marca">
-  <img src="imagens/planner_icon.jpg" alt="Ícone do planner" class="icone">
-  <h1>Meu Planner</h1>
-</div>
+      <img src="imagens/planner_icon.jpg" alt="Ícone do planner" class="icone">
+      <h1>Meu Planner</h1>
+    </div>
     <!-- Cada botão chama a função mostrarAba() do app.js -->
     <nav>
       <button onclick="mostrarAba('mensal')">Mensal</button>
@@ -25,7 +25,6 @@
   </header>
 
   <main>
-
     <!-- ABA 1: calendário e compromissos -->
     <section id="mensal" class="aba">
       <div class="card">
@@ -47,7 +46,6 @@
         <ul id="lista-eventos"></ul>
       </div>
     </section>
-
     <!-- ABA 2: planejador do dia -->
     <section id="diario" class="aba">
       <div class="card">
@@ -78,13 +76,29 @@
         <textarea id="texto-diario" rows="4" maxlength="280" placeholder="Como foi seu dia?" oninput="salvarDiario()"></textarea>
       </div>
     </section>
-
     <!-- ABA 3: peso e meta de calorias -->
     <section id="saude" class="aba">
       <div class="card">
         <label>Meta de calorias por dia:
           <input type="number" id="meta-kcal" onchange="salvarMeta()">
         </label>
+      </div>
+      <!-- NOVO: Gemini -->
+      <div class="card">
+        <h2>Calcular calorias com o Gemini</h2>
+        <p class="aviso">O valor é uma estimativa. Confira antes de salvar.</p>
+        <!-- type="password" esconde a chave na tela -->
+        <label>Chave do Gemini:
+          <input type="password" id="chave-gemini" placeholder="Cole sua chave aqui" onchange="salvarChave()">
+        </label>
+
+        <textarea id="comida" rows="3" placeholder="Ex: 2 ovos mexidos, 1 pão francês com manteiga, 1 café com leite"></textarea>
+        <button onclick="calcularCalorias()">Calcular calorias</button>
+        <p id="resultado-ia"></p>
+
+        <p>Será salvo no dia: <strong id="dia-kcal-ia"></strong></p>
+        <input type="number" id="kcal-ia" placeholder="Calorias">
+        <button onclick="salvarKcalIA()">Salvar no dia</button>
       </div>
 
       <div class="card">
@@ -98,7 +112,6 @@
         <ul id="lista-pesos"></ul>
       </div>
     </section>
-
     <!-- ABA 4: resumo do mês -->
     <section id="relatorio" class="aba">
       <div class="card">
@@ -108,7 +121,6 @@
     </section>
 
   </main>
-
   <script src="app.js"></script>
 </body>
 </html>
