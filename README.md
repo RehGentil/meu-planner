@@ -23,9 +23,10 @@ Teste de projeto pessoal frontend desenvolvido em **HTML, CSS e JavaScript puro*
 - **CSS3**
 - **JavaScript (ES6+)** 
 - **Chart.js**
+- **Gemini API**
 ---
 
 ## Como Executar
 
 1. Baixe ou clone este repositório:
-   git clone (https://rehgentil.github.io/meu-planner/) ou https://meu-planner-six.vercel.app/
+   git clone (https://rehgentil.github.io/meu-planner/) ou visite em https://meu-planner-six.vercel.app/
