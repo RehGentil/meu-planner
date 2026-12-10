@@ -1,11 +1,7 @@
 // ============================================================
-// 1. DADOS
-// Tudo fica guardado em um único objeto, salvo no localStorage
-// (a "memória" do navegador). Ao recarregar a página, os dados continuam.
+// tudo fica guardado e salvo no localStorage.
 // ============================================================
 const CHAVE = "meuPlanner";
-
-// Se já existir algo salvo, usa. Senão, começa com o objeto vazio.
 let dados = JSON.parse(localStorage.getItem(CHAVE)) || {
   eventos: [],   // compromissos: { id, titulo, data, feito }
   dias: {},      // registro de cada dia, usando a data como chave
@@ -13,26 +9,23 @@ let dados = JSON.parse(localStorage.getItem(CHAVE)) || {
   metaKcal: 1800
 };
 
-// localStorage só guarda texto, então convertemos o objeto com JSON.stringify
+// localStorage guarda texto - conversão de objeto com JSON.stringify
 function salvar() {
   localStorage.setItem(CHAVE, JSON.stringify(dados));
 }
 
-// Data de hoje no formato AAAA-MM-DD (o mesmo do <input type="date">).
-// "sv-SE" é um truque: a Suécia usa esse formato e respeita o fuso do Brasil.
+// data de hoje no formato AAAA-MM-DD
 function hoje() {
   return new Date().toLocaleDateString("sv-SE");
 }
-
-// Transforma 2026-11-29 em 29/11/2026
+// tranforma a data para formato br
 function formatarData(data) {
   const partes = data.split("-");
   return partes[2] + "/" + partes[1] + "/" + partes[0];
 }
 
 // ============================================================
-// 2. ABAS
-// Esconde todas as seções e mostra só a escolhida.
+// . ABAS
 // ============================================================
 function mostrarAba(nome) {
   const abas = document.querySelectorAll(".aba");
@@ -41,15 +34,14 @@ function mostrarAba(nome) {
   }
   document.getElementById(nome).classList.add("ativa");
 
-  // Cada aba desenha seu conteúdo na hora em que é aberta
+  // cada aba desenha o conteúdo na hora em que é aberta
   if (nome === "mensal") { desenharCalendario(); desenharEventos(); }
   if (nome === "diario") { desenharDia(); }
   if (nome === "saude") { desenharSaude(); }
   if (nome === "relatorio") { desenharRelatorio(); }
 }
-
 // ============================================================
-// 3. ABA MENSAL: calendário e compromissos
+// . ABA MENSAL: calendário e compromissos
 // ============================================================
 let mesAtual = new Date();
 
@@ -62,18 +54,14 @@ function desenharCalendario() {
 
   let html = "";
 
-  // Nomes dos dias da semana
+  // nomes dos dias da semana
   for (const nome of ["D", "S", "T", "Q", "Q", "S", "S"]) {
     html += `<div class="dia titulo">${nome}</div>`;
   }
-
-  // Espaços vazios até o dia da semana em que o mês começa
   const diaDaSemana = new Date(ano, mes, 1).getDay();
   for (let i = 0; i < diaDaSemana; i++) {
     html += "<div></div>";
   }
-
-  // new Date(ano, mes + 1, 0) é o último dia do mês, ou seja, quantos dias ele tem
   const totalDias = new Date(ano, mes + 1, 0).getDate();
 
   for (let dia = 1; dia <= totalDias; dia++) {
@@ -86,8 +74,7 @@ function desenharCalendario() {
 
   document.getElementById("calendario").innerHTML = html;
 }
-
-// Ao clicar em um dia, a data já vai para o formulário de compromisso
+// ao clicar em um dia, a data já vai para o formulário de compromisso
 function escolherData(data) {
   document.getElementById("evento-data").value = data;
 }
@@ -98,7 +85,7 @@ function mudarMes(n) {
 }
 
 function adicionarEvento(evento) {
-  evento.preventDefault(); // impede a página de recarregar ao enviar o formulário
+  evento.preventDefault();
 
   dados.eventos.push({
     id: Date.now(), // número único baseado na hora atual
@@ -106,7 +93,6 @@ function adicionarEvento(evento) {
     data: document.getElementById("evento-data").value,
     feito: false
   });
-
   salvar();
   evento.target.reset();
   desenharCalendario();
@@ -114,7 +100,6 @@ function adicionarEvento(evento) {
 }
 
 function desenharEventos() {
-  // Ordena por data (texto AAAA-MM-DD ordena certo com localeCompare)
   dados.eventos.sort((a, b) => a.data.localeCompare(b.data));
 
   let html = "";
@@ -139,7 +124,6 @@ function marcarEvento(id) {
 }
 
 function apagarEvento(id) {
-  // filter mantém só os eventos com id diferente do que queremos apagar
   dados.eventos = dados.eventos.filter(item => item.id !== id);
   salvar();
   desenharCalendario();
@@ -147,12 +131,11 @@ function apagarEvento(id) {
 }
 
 // ============================================================
-// 4. ABA DIÁRIO
+// . ABA DIÁRIO
 // ============================================================
 let diaAtual = hoje();
-const HUMORES = ["😊 Feliz", "💪 Focada", "😌 Calma", "😴 Cansada", "😰 Ansiosa"];
+const HUMORES = ["😊 Feliz", "💪 Focada", "😌 Calma", "😴 Cansada", "😰 Desconfortável"];
 
-// Devolve o registro do dia atual. Se não existir ainda, cria um vazio.
 function pegarDia() {
   if (!dados.dias[diaAtual]) {
     dados.dias[diaAtual] = { tarefas: [], copos: 0, kcal: "", humores: [], diario: "" };
@@ -164,13 +147,11 @@ function trocarDia() {
   diaAtual = document.getElementById("dia-escolhido").value;
   desenharDia();
 }
-
-// Redesenha tudo que aparece na aba Diário
 function desenharDia() {
   const dia = pegarDia();
   document.getElementById("dia-escolhido").value = diaAtual;
 
-  // Tarefas (o índice i identifica cada tarefa na lista)
+  // Tarefas
   let html = "";
   dia.tarefas.forEach((t, i) => {
     html += `
@@ -184,7 +165,7 @@ function desenharDia() {
   });
   document.getElementById("lista-tarefas").innerHTML = html || "<li>Nenhuma tarefa.</li>";
 
-  // Água: cada copo tem 250 ml
+  // Água
   document.getElementById("texto-agua").textContent =
     "🥤".repeat(dia.copos) + " " + dia.copos + " copos (" + dia.copos * 250 + " ml)";
 
@@ -194,7 +175,6 @@ function desenharDia() {
   mostrarStatusKcal();
   desenharHumores();
 }
-
 function adicionarTarefa(evento) {
   evento.preventDefault();
   const campo = document.getElementById("tarefa-texto");
@@ -252,8 +232,6 @@ function desenharHumores() {
   }
   document.getElementById("humores").innerHTML = html;
 }
-
-// Se o humor já está marcado, desmarca. Se não está, marca.
 function alternarHumor(h) {
   const dia = pegarDia();
   if (dia.humores.includes(h)) {
@@ -271,15 +249,14 @@ function salvarDiario() {
 }
 
 // ============================================================
-// 5. ABA SAÚDE: meta e gráfico de peso
+// . ABA SAÚDE: meta e gráfico de peso
 // ============================================================
-let grafico; // guarda o gráfico para podermos apagá-lo antes de desenhar de novo
+let grafico;
 
 function salvarMeta() {
   dados.metaKcal = Number(document.getElementById("meta-kcal").value);
   salvar();
 }
-
 function adicionarPeso(evento) {
   evento.preventDefault();
   dados.pesos.push({
@@ -290,7 +267,6 @@ function adicionarPeso(evento) {
   evento.target.reset();
   desenharSaude();
 }
-
 function apagarPeso(i) {
   dados.pesos.splice(i, 1);
   salvar();
@@ -299,6 +275,9 @@ function apagarPeso(i) {
 
 function desenharSaude() {
   document.getElementById("meta-kcal").value = dados.metaKcal;
+
+  document.getElementById("chave-gemini").value = localStorage.getItem("chaveGemini") || "";
+  document.getElementById("dia-kcal-ia").textContent = formatarData(diaAtual);
   dados.pesos.sort((a, b) => a.data.localeCompare(b.data));
 
   let html = "";
@@ -308,7 +287,6 @@ function desenharSaude() {
   });
   document.getElementById("lista-pesos").innerHTML = html;
 
-  // Gráfico de linha com o Chart.js
   if (grafico) grafico.destroy();
   grafico = new Chart(document.getElementById("grafico-peso"), {
     type: "line",
@@ -320,7 +298,81 @@ function desenharSaude() {
 }
 
 // ============================================================
-// 6. ABA RELATÓRIO: soma os dados do mês escolhido
+// NOVO: CALCULAR CALORIAS COM O GEMINI
+// ============================================================
+
+// modelo do gemini. se parar de funcionar, veja no Google AI Studio o nome atual e troque aqui.
+const MODELO = "gemini-3.5-flash-lite";
+
+// chave fica guardada só no navegador.
+function salvarChave() {
+  localStorage.setItem("chaveGemini", document.getElementById("chave-gemini").value.trim());
+}
+async function calcularCalorias() {
+  const comida = document.getElementById("comida").value.trim();
+  const chave = localStorage.getItem("chaveGemini");
+  const resultado = document.getElementById("resultado-ia");
+
+  // confere se está tudo preenchido antes de chamar o gemini
+  if (comida === "") {
+    resultado.textContent = "Escreva o que você comeu.";
+    return; // return para a função aqui
+  }
+  if (!chave) {
+    resultado.textContent = "Cole sua chave do Gemini primeiro.";
+    return;
+  }
+
+  resultado.textContent = "Calculando...";
+
+  const pergunta = "Estime o total de calorias (kcal) destas refeições. " +
+                   "Responda apenas com um número inteiro, sem texto: " + comida;
+
+  try {
+    const url = "https://generativelanguage.googleapis.com/v1beta/models/" +
+                MODELO + ":generateContent?key=" + chave;
+
+    const resposta = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ contents: [{ parts: [{ text: pergunta }] }] })
+    });
+
+    const respostaIA = await resposta.json(); 
+
+    if (!resposta.ok) {
+      resultado.textContent = "Erro: " + respostaIA.error.message;
+      return;
+    }
+
+    const texto = respostaIA.candidates[0].content.parts[0].text;
+    const numero = texto.replace(/[.,]/g, "").match(/\d+/);
+
+    if (!numero) {
+      resultado.textContent = "Não entendi a resposta: " + texto;
+      return;
+    }
+
+    document.getElementById("kcal-ia").value = numero[0];
+    resultado.textContent = "Estimativa do Gemini: " + numero[0] + " kcal. Confira e clique em Salvar.";
+
+  } catch (erro) {
+    resultado.textContent = "Não consegui conectar. Verifique a internet e a chave.";
+  }
+}
+// guarda o valor no dia escolhido
+function salvarKcalIA() {
+  const valor = document.getElementById("kcal-ia").value;
+  if (valor === "") return;
+
+  pegarDia().kcal = Number(valor);
+  salvar();
+  document.getElementById("resultado-ia").textContent =
+    "Salvo no dia " + formatarData(diaAtual) + "! ✅";
+}
+
+// ============================================================
+// . ABA RELATÓRIO: soma os dados do mês escolhido
 // ============================================================
 function desenharRelatorio() {
   const campoMes = document.getElementById("mes-relatorio");
@@ -329,7 +381,6 @@ function desenharRelatorio() {
 
   let somaKcal = 0, diasComKcal = 0, copos = 0, tarefasFeitas = 0, tarefasTotal = 0;
 
-  // for...in percorre as chaves do objeto (as datas)
   for (const data in dados.dias) {
     if (!data.startsWith(mes)) continue; // ignora dias de outros meses
 
@@ -344,7 +395,6 @@ function desenharRelatorio() {
 
   const media = diasComKcal > 0 ? Math.round(somaKcal / diasComKcal) : 0;
 
-  // Variação de peso: último peso do mês menos o primeiro
   const pesosDoMes = dados.pesos.filter(p => p.data.startsWith(mes));
   let variacao = "sem pesagens suficientes";
   if (pesosDoMes.length >= 2) {
@@ -358,9 +408,8 @@ function desenharRelatorio() {
     <p>Água total: <strong>${copos * 250} ml</strong></p>
     <p>Variação de peso: <strong>${variacao}</strong></p>`;
 }
-
 // ============================================================
-// 7. INÍCIO: o que roda assim que a página abre
+// . INÍCIO: o que roda assim que a página abre
 // ============================================================
 document.getElementById("evento-data").value = hoje();
 document.getElementById("peso-data").value = hoje();
