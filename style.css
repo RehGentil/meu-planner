@@ -1,4 +1,4 @@
-/* Cores guardadas em variáveis: se quiser mudar o tema, troque só aqui */
+/* Cores guardadas em variáveis */
 :root {
   --rosa-claro: #ffe6ef;
   --rosa: #ff8fb8;
@@ -10,12 +10,12 @@ body {
   color: #3d3136;
   margin: 0;
 
-  /* Imagem de fundo (o caminho é a partir da pasta do style.css) */
-  background-color: var(--rosa-claro);        /* cor reserva, caso a imagem não carregue */
+  /* Imagem de fundo */
+  background-color: var(--rosa-claro);        /* caso a imagem não carregue */
   background-image: url("imagens/fundo_planner.jpg");
   background-size: cover;                     /* a imagem cobre a tela inteira */
   background-position: center;                /* centraliza a imagem */
-  background-attachment: fixed;               /* o fundo fica parado quando você rola a página */
+  background-attachment: fixed;               /* o fundo fica parado */
 }
 
 header {
@@ -26,22 +26,22 @@ header {
 
 h1 { color: var(--vermelho); margin: 0; }
 
-/* Ícone + título lado a lado */
+/* Ícone + título */
 .marca { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
 
 /* Ícone redondo de 50px */
 .icone {
   width: 50px;
   height: 50px;
-  border-radius: 50%;     /* 50% deixa a imagem em formato de círculo */
-  object-fit: cover;      /* corta a imagem sem deformar */
+  border-radius: 50%;  
+  object-fit: cover;   
   border: 2px solid var(--rosa);
 }
 h2 { margin: 0 0 10px; font-size: 1.1rem; }
 
 main { max-width: 800px; margin: 20px auto; padding: 0 16px; }
 
-/* Cartão branco que agrupa cada bloco */
+/* Cartão branco */
 .card {
   background: white;
   border: 2px solid var(--rosa);
@@ -50,7 +50,7 @@ main { max-width: 800px; margin: 20px auto; padding: 0 16px; }
   margin-bottom: 16px;
 }
 
-/* Todas as abas ficam escondidas; só a que tem a classe "ativa" aparece */
+/* abas ficam escondidas só a "ativa" aparece */
 .aba { display: none; }
 .aba.ativa { display: block; }
 
@@ -85,7 +85,7 @@ li.feito span { text-decoration: line-through; color: gray; }
 
 .linha { display: flex; justify-content: space-between; align-items: center; }
 
-/* Calendário: grid com 7 colunas, uma para cada dia da semana */
+/* Calendário */
 .calendario { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
 .dia {
   text-align: center;
@@ -102,3 +102,5 @@ li.feito span { text-decoration: line-through; color: gray; }
 .humor.marcado { background: var(--rosa); color: white; }
 
 canvas { max-width: 100%; margin: 10px 0; }
+/* Texto pequeno e cinza para avisos */
+.aviso { font-size: 0.85rem; color: gray; margin: 0 0 8px; }
